@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BIRDFLY | Comunicación inteligente por WhatsApp</title>
+
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+  <header>
+    <h1 id="title" class="reveal"></h1>
+
+    <p id="headerText" class="reveal"></p>
+
+    <p id="headerOffer" class="header-offer reveal"></p>
+  </header>
+
+  <section>
+    <h2 id="section1Title" class="reveal"></h2>
+
+    <div class="cards">
+      <div class="card reveal-card">
+        <ul id="card1"></ul>
+      </div>
+
+      <div class="card reveal-card">
+        <ul id="card2"></ul>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2 id="section2Title" class="reveal"></h2>
+    <p id="section2Text" class="reveal"></p>
+
+    <div class="video-container reveal-video">
+      <video controls>
+        <source src="video-birdfly.mp4" type="video/mp4" />
+        Tu navegador no soporta video HTML5.
+      </video>
+    </div>
+  </section>
+
+  <section>
+    <h2 id="section3Title" class="reveal"></h2>
+
+    <div class="card reveal-card">
+      <p id="section3Bold"></p>
+      <p id="section3Text"></p>
+    </div>
+  </section>
+
+  <section>
+    <h2 id="section4Title" class="reveal"></h2>
+    <p id="section4Text" class="reveal"></p>
+
+    <div class="cards" id="differenceCards"></div>
+  </section>
+
+  <section>
+    <h2 id="section5Title" class="reveal"></h2>
+    <h3 id="section5Subtitle" class="reveal"></h3>
+    <p id="section5Text" class="reveal"></p>
+  </section>
+
+  <section class="cta reveal">
+    <h3 id="ctaTitle"></h3>
+    <p id="ctaText"></p>
+
+    <div class="whatsapp">
+      <a href="https://wa.me/qr/AIMXMALZWHAJB1" target="_blank" id="whatsapp1"></a>
+      <a href="https://wa.me/qr/WTRCDNDXLZLBB1" target="_blank" id="whatsapp2"></a>
+    </div>
+  </section>
+
+  <footer class="reveal">
+    <p id="footerText"></p>
+  </footer>
+
+  <script src="texts.js"></script>
+
+ <script>
+  window.addEventListener("load", () => {
+
+    // Detecta todos los elementos animables
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("show");
+        }
+      });
+    }, {
+      threshold: 0.2
+    });
+
+    // Animaciones normales (títulos, textos, etc.)
+    const reveals = document.querySelectorAll(".reveal, .reveal-video");
+    reveals.forEach((el, index) => {
+      el.classList.add("reveal-delay");
+      el.style.setProperty("--delay", `${index * 80}ms`);
+      observer.observe(el);
+    });
+
+    // Cards normales (secciones generales)
+    const cards = document.querySelectorAll(".reveal-card:not(#differenceCards .card)");
+
+    cards.forEach((card, index) => {
+      card.classList.add("reveal-delay");
+      card.style.setProperty("--delay", `${index * 150}ms`);
+      observer.observe(card);
+    });
+
+    // 🔥 Cards de "Lo que nos diferencia" (stagger lento y elegante)
+    const differenceContainer = document.querySelector("#differenceCards");
+
+    if (differenceContainer) {
+      const differenceCards = differenceContainer.querySelectorAll(".card");
+
+      differenceCards.forEach((card, index) => {
+        card.classList.add("reveal-card", "reveal-delay");
+        card.style.setProperty("--delay", `${index * 300}ms`); // cascada (recomendado)
+        observer.observe(card);
+      });
+    }
+
+  });
+</script>
+
+
+</body>
+</html>
